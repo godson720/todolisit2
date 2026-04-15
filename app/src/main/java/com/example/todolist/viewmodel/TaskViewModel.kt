@@ -10,8 +10,13 @@ import java.time.LocalDate
 
 class TaskViewModel(private val repository: TaskRepository) : ViewModel() {
 
-    // On récupère le Flow de tâches depuis le repository
+    // On récupère le Flow de toutes les tâches
     val tasks: Flow<List<Task>> = repository.allTasks
+
+    // Nouvelle fonction pour récupérer une tâche par son ID
+    fun getTaskById(taskId: Int): Flow<Task?> {
+        return repository.getTaskById(taskId)
+    }
 
     fun addTask(title: String, description: String = "", dateDebut: LocalDate = LocalDate.now(), dateFin: LocalDate = LocalDate.now().plusDays(1)) {
         viewModelScope.launch {
